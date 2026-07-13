@@ -140,11 +140,6 @@ extension CameraPlugin: CameraApi {
         discoveryDevices.append(.builtInDualCamera)
       }
 
-      // TrueDepth (front camera depth system)
-      if #available(iOS 11.1, *) {
-        discoveryDevices.append(.builtInTrueDepthCamera)
-      }
-
       let devices = strongSelf.deviceDiscoverer.discoverySession(
         withDeviceTypes: discoveryDevices,
         mediaType: .video,
