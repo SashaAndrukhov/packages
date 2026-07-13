@@ -32,6 +32,9 @@ CameraLensType cameraLensTypeFromPlatform(PlatformCameraLensType type) {
     PlatformCameraLensType.wide => CameraLensType.wide,
     PlatformCameraLensType.telephoto => CameraLensType.telephoto,
     PlatformCameraLensType.ultraWide => CameraLensType.ultraWide,
+    PlatformCameraLensType.dualWide => CameraLensType.dualWide,
+    PlatformCameraLensType.dual => CameraLensType.dual,
+    PlatformCameraLensType.triple => CameraLensType.triple,
     PlatformCameraLensType.unknown => CameraLensType.unknown,
   };
 }

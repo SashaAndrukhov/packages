@@ -127,11 +127,23 @@ extension CameraPlugin: CameraApi {
     captureSessionQueue.async { [weak self] in
       guard let strongSelf = self else { return }
 
-      let discoveryDevices: [AVCaptureDevice.DeviceType] = [
+      var discoveryDevices: [AVCaptureDevice.DeviceType] = [
         .builtInWideAngleCamera,
         .builtInTelephotoCamera,
         .builtInUltraWideCamera,
       ]
+
+      // iOS 13+: multi-lens systems (dual / fusion camera)
+      if #available(iOS 13.0, *) {
+        discoveryDevices.append(.builtInDualWideCamera)
+        discoveryDevices.append(.builtInTripleCamera)
+        discoveryDevices.append(.builtInDualCamera)
+      }
+
+      // TrueDepth (front camera depth system)
+      if #available(iOS 11.1, *) {
+        discoveryDevices.append(.builtInTrueDepthCamera)
+      }
 
       let devices = strongSelf.deviceDiscoverer.discoverySession(
         withDeviceTypes: discoveryDevices,
@@ -178,6 +190,12 @@ extension CameraPlugin: CameraApi {
       return .ultraWide
     case .builtInDualWideCamera:
       return .wide
+    case .builtInDualWideCamera:
+      return .dualWide
+    case .builtInDualCamera:
+      return .dual
+    case .builtInTripleCamera:
+      return .triple
     default:
       return .unknown
     }
